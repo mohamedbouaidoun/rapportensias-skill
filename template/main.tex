@@ -1,0 +1,65 @@
+% Rapport ENSIAS — compiler : .\compiler.ps1  (ou latexmk -xelatex main.tex)
+\documentclass{rapportENSIAS}
+\usepackage{listings}
+\definecolor{bg}{rgb}{0.95,0.95,0.95}
+\lstset{
+    backgroundcolor=\color{bg}, basicstyle=\ttfamily\footnotesize, breaklines=true,
+    frame=single, keywordstyle=\color{blue}, commentstyle=\color{gray},
+    stringstyle=\color{teal}, numbers=left, numberstyle=\tiny\color{gray}, captionpos=b,
+    literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {ç}{{\c c}}1 {É}{{\'E}}1
+             {û}{{\^u}}1 {ô}{{\^o}}1 {î}{{\^\i}}1 {°}{{\textdegree}}1
+}
+\renewcommand{\lstlistingname}{Code}
+\renewcommand{\lstlistlistingname}{Liste des codes sources}
+
+\title{\todo{Titre court}}
+
+\begin{document}
+
+%----------- Informations du rapport ---------
+\titre{\todo{TITRE : sous-titre du projet}}
+\sujet{\todo{Rapport du Projet de Fin d'Études}}
+\enseignant{\todo{M. Prénom \textsc{NOM}} (organisme)\\ \todo{Pr. Prénom \textsc{NOM}} (ENSIAS)}
+\eleves{\todo{Prénom \textsc{NOM}}}
+\jury{\todo{Pr. Prénom \textsc{NOM}}\\ \todo{Pr. Prénom \textsc{NOM}}}
+\renewcommand{\piedgauche}{\todo{Rapport de PFE}}
+\renewcommand{\annee}{\todo{2025-2026}}
+% \renewcommand{\libelleEleves}{Élèves :}
+% \renewcommand{\logoorganisme}{logos/organisme.png}
+
+%----------- Initialisation -------------------
+\fairemarges
+\pagenumbering{gobble}
+\fairepagedegarde
+
+%----------- Pages liminaires (ordre imposé par le guide) -----------
+% \input{Chapters/dedicaces}   % facultatif
+\input{Chapters/remerciements}
+\input{Chapters/abreviations}  % selon besoin
+\input{Chapters/resume}        % Résumé + Abstract
+\cleardoublepage\tableofcontents
+\cleardoublepage\listoffigures   % selon besoin
+\cleardoublepage\listoftables    % selon besoin
+% \lstlistoflistings           % selon besoin
+
+%----------- Corps : la pagination commence ici -----------
+\debutpagination
+\input{Chapters/introduction}
+\include{Chapters/chapter1}
+\include{Chapters/chapter2}
+\include{Chapters/chapter3}
+\include{Chapters/chapter4}
+\input{Chapters/conclusion}
+
+%----------- Références : fin de la pagination -----------
+\cleardoublepage\phantomsection
+\addcontentsline{toc}{chapter}{Références bibliographiques}
+\bibliographystyle{plain}
+\bibliography{refs}
+
+%----------- Annexes : non paginées -----------
+\finpagination
+\appendix
+\input{Chapters/annexes}
+
+\end{document}
